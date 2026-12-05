@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerber в 1200 DPI для лазера</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #1e1e1e;
+      color: #eee;
+      margin: 0;
+      padding: 15px;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+    .panel {
+      background: #2d2d2d;
+      padding: 16px 20px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 960px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+    button, select, input[type="file"] { padding: 7px 12px; border-radius: 5px; border: 1px solid #555; background: #3c3c3c; color: #fff; cursor: pointer; font-size: 14px; }
+    button.primary { background: #007acc; border-color: #007acc; font-weight: bold; }
+    button.primary:disabled { background: #444; border-color: #444; cursor: not-allowed; color: #888; }
+    .info { font-size: 13px; color: #aaa; margin-top: 8px; line-height: 1.4; }
+    label { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+    .preview-box {
+      flex: 1;
+      min-height: 0;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #1a1a1a;
+      background-image: linear-gradient(45deg, #242424 25%, transparent 25%),
+        linear-gradient(-45deg, #242424 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #242424 75%),
+        linear-gradient(-45deg, transparent 75%, #242424 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #444;
+      overflow: hidden;
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border: 1px solid #ff3333;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h2 style="margin-top:0">Конвертер Gerber → 1200 DPI (Лазер)</h2>
+    <p style="font-size:14px; color:#ccc; margin: 4px 0 8px;">Загрузите <b>ZIP-архив</b> с Gerber-файлами или выделите сразу все файлы (медь, шелкография, контур, сверловка):</p>
+    
+    <input type="file" id="fileInput" multiple accept=".zip,.gbr,.ger,.gtl,.gbl,.gto,.gbo,.gko,.gm1,.drl,.txt,.xln" />
+
+    <div class="controls">
+      <select id="layerTypeSelect">
+        <option value="copper">Слой: Медь (белая медь / черный фон)</option>
+        <option value="silkscreen">Слой: Шелкография (черная шелкография / белый фон)</option>
+      </select>
+
+      <select id="sideSelect">
+        <option value="top">Верхняя сторона (Top)</option>
+        <option value="bottom">Нижняя сторона (Bottom)</option>
+      </select>
+
+      <label><input type="checkbox" id="mirrorCheck" /> Отзеркалить по горизонтали</label>
+
+      <button id="downloadBtn" class="primary" disabled>Скачать PNG (1200 DPI)</button>
+    </div>
+
+    <div class="info" id="statusText">Ожидание загрузки файлов...</div>
+
+    <div class="preview-box">
+      <canvas id="outCanvas"></canvas>
+    </div>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>

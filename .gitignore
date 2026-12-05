@@ -1,0 +1,21 @@
+# Зависимости Node.js
+node_modules/
+
+# Папка сборки (удалите эту строку, если хотите хранить готовый dist/index.html в репозитории)
+dist/
+
+# Логи и кэш
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vite/
+
+# Системные файлы и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Локальные тестовые архивы и сгенерированные картинки
+*.zip
+*.png
