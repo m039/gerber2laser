@@ -1,11 +1,13 @@
 import JSZip from 'jszip';
 import whatsThatGerber from 'whats-that-gerber';
 import gerberToSvg from 'gerber-to-svg';
+import 'bulma/css/bulma.min.css'
 
 const DPI = 1200;
 let boardLayers = [];
 let baseFileName = 'pcb';
 
+const fileNameDisplay = document.getElementById('fileNameDisplay');
 const fileInput = document.getElementById('fileInput');
 const layerTypeSelect = document.getElementById('layerTypeSelect');
 const sideSelect = document.getElementById('sideSelect');
@@ -97,6 +99,11 @@ function parseExcellonHoles(text) {
 fileInput.addEventListener('change', async (e) => {
   const files = Array.from(e.target.files);
   if (!files.length) return;
+
+  if (fileNameDisplay) {
+    fileNameDisplay.textContent =
+      files.length === 1 ? files[0].name : `Выбрано файлов: ${files.length}`;
+  }
 
   baseFileName = files[0].name.replace(/\.[^/.]+$/, '') || 'pcb';
 
@@ -290,7 +297,7 @@ async function renderBoard() {
   }
 
   const layerMode = layerTypeSelect.value; // 'copper' | 'silkscreen'
-    const side = sideSelect.value; // 'top' | 'bottom'
+  const side = sideSelect.value; // 'top' | 'bottom'
 
   // Собираем ВСЕ файлы для выбранного режима и стороны
   const targetLayers = boardLayers.filter((l) => {
@@ -379,7 +386,7 @@ async function renderBoard() {
       ctx.translate(pxWidth, 0);
       ctx.scale(-1, 1);
     }
-     ctx.globalCompositeOperation = 'source-atop';
+    ctx.globalCompositeOperation = 'source-atop';
     for (const layer of targetLayers) {
       await drawLayerToContext(ctx, layer, '#ffffff');
     }
@@ -428,7 +435,7 @@ async function renderBoard() {
       ctx.scale(-1, 1);
     }
 
-     for (const layer of targetLayers) {
+    for (const layer of targetLayers) {
       await drawLayerToContext(ctx, layer, '#000000', true);
     }
 

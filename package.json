@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "vite build --mode hugo && vite build"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +15,7 @@
     "@tracespace/parser": "^5.0.0-next.0",
     "@tracespace/plotter": "^5.0.0-alpha.0",
     "@tracespace/renderer": "^5.0.0-alpha.0",
+    "bulma": "^1.0.4",
     "gerber-to-svg": "^4.2.8",
     "hast-util-to-html": "^9.0.7",
     "jszip": "^3.10.2",
